@@ -679,6 +679,7 @@
 
 .nav-dropdown-card-title {
     display: flex;
+    grid-area: title;
     align-items: flex-start;
     gap: 8px
 }
@@ -690,6 +691,7 @@
 }
 
 .nav-dropdown-card small {
+    grid-area: tag;
     color: #7f91a8;
     font: 500 10px/1.5 var(--mono);
     letter-spacing: .09em;
