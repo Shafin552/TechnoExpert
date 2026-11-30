@@ -1,0 +1,46 @@
+{
+  "name": "technoexpert-api",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start:dev": "nest start --watch",
+    "build": "nest build",
+    "start": "node dist/main",
+    "create-admin": "node scripts/create-admin.mjs"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.18",
+    "@nestjs/core": "^11.1.18",
+    "@nestjs/platform-express": "^11.1.18",
+    "@nestjs/config": "^4.0.4",
+    "@nestjs/swagger": "^11.2.7",
+    "swagger-ui-express": "^5.0.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "oracledb": "^6.7.2",
+    "argon2": "^0.41.1",
+    "jose": "^5.9.6",
+    "class-validator": "^0.14.1",
+    "class-transformer": "^0.5.1",
+    "helmet": "^8.0.0",
+    "cookie-parser": "^1.4.7",
+    "express-rate-limit": "^7.5.0",
+    "dotenv": "^16.4.7",
+    "nodemailer": "^10.6.1"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "12.0.15",
+    "@nestjs/schematics": "12.0.16",
+    "@nestjs/testing": "^11.1.18",
+    "@types/express": "^5.0.0",
+    "@types/cookie-parser": "^1.4.8",
+    "@types/multer": "^2.0.0",
+    "@types/nodemailer": "^6.4.17",
+    "@types/node": "^22.10.2",
+    "typescript": "^6.0.0"
+  },
+  "allowScripts": {
+    "argon2@0.41.1": true,
+    "oracledb@6.10.0": true
+  }
+}
