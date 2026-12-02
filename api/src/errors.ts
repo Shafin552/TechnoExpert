@@ -8,7 +8,7 @@ export class ApiExceptionFilter implements ExceptionFilter {
   catch(error:unknown,host:ArgumentsHost){
     const ctx=host.switchToHttp(),req=ctx.getRequest<Request>(),res=ctx.getResponse<Response>(),requestId=randomUUID();
     const oracleCode=String((error as any)?.code||(error as any)?.errorNum||'');
-    const oracleMessages:Record<string,string>={'ORA-00001':'A record with these details already exists. Use a unique URL slug.','ORA-01400':'A required field is blank. Complete the required fields and try again.','ORA-02290':'One of the selected values is not allowed. Choose an available option.','ORA-02291':'A selected category or related record does not exist. Choose an available record or leave it unassigned.','ORA-12899':'One of the fields is longer than allowed. Shorten it and try again.'};
+    const oracleMessages:Record<string,string>={'ORA-00001':'A value in this form is already used by another record (for example the URL slug, email, or key). Open that record to edit it, or use a different value.','ORA-01400':'A required field is blank. Fill in every field marked Required and try again.','ORA-02290':'One of the selected values is not allowed. Choose an available option.','ORA-02291':'A selected category or related record does not exist. Choose an available record or leave it unassigned.','ORA-12899':'One of the fields is longer than allowed. Shorten it and try again.'};
     const databaseMessage=oracleMessages[oracleCode];
     const status=error instanceof HttpException?error.getStatus():databaseMessage?400:500;
     if(status>=500)this.logger.error(`requestId=${requestId} method=${req.method} path=${req.path}`,error instanceof Error?error.stack:undefined);
